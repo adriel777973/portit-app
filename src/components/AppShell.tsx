@@ -56,7 +56,7 @@ export default function AppShell() {
         {open && (
           <>
             <motion.div className="fixed inset-0 z-40 bg-black/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
-            <motion.aside className="fixed inset-y-0 left-0 z-50 w-72 lg:hidden" style={{ background: "var(--surface)" }} initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "tween", duration: 0.22 }}>{menu}</motion.aside>
+            <motion.aside className="fixed inset-y-0 left-0 z-[9999] w-72 lg:hidden" style={{ background: "var(--surface)" }} initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "tween", duration: 0.22 }}>{menu}</motion.aside>
           </>
         )}
       </AnimatePresence>
