@@ -39,14 +39,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
   if (!token) return res.status(401).json({ error: "Missing token" });
 
-  const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-  const { data: userData, error: userErr } = await admin.auth.getUser(token);
-   if (userErr || !userData.user) {
+ const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+
+const { data: userData, error: userErr } = await admin.auth.getUser(token);
+
+if (userErr || !userData.user) {
   return res.status(401).json({
-    error: "Invalid session",
-    detail: userErr?.message || "User not found"
+    error: `Invalid session: ${userErr?.message || "User not found"}`
   });
 }
+
+const uid = userData.user.id;
+
 
   if (rateLimited(uid)) return res.status(429).json({ error: "Too many messages. Please slow down." });
 
