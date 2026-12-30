@@ -41,8 +41,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
   const { data: userData, error: userErr } = await admin.auth.getUser(token);
-  if (userErr || !userData.user) return res.status(401).json({ error: "Invalid session" });
-  const uid = userData.user.id;
+   if (userErr || !userData.user) {
+  return res.status(401).json({
+    error: "Invalid session",
+    detail: userErr?.message || "User not found"
+  });
+}
 
   if (rateLimited(uid)) return res.status(429).json({ error: "Too many messages. Please slow down." });
 
@@ -55,7 +59,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     // Context comes from the service-role client (bypasses RLS) but is filtered
-    // to this verified caller's own bookings only — never another user's data.
+    // ifto this verified caller's own bookings only — never another user's data.
     const { data: bookings } = await admin
       .from("bookings")
       .select("id,status,pickup_address,drop_address,estimated_fare,driver_name")
