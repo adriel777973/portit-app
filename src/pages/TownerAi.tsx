@@ -5,7 +5,7 @@ import { Spinner } from "../components/Loader";
 interface Msg { role: "user" | "assistant"; content: string }
 
 export default function TownerAi() {
-  const [messages, setMessages] = useState<Msg[]>([{ role: "assistant", content: "Hi! I'm TOWNER AI. Ask me about booking a vehicle, fares, cancellations, loyalty points, or the status of your own bookings." }]);
+  const [messages, setMessages] = useState<Msg[]>([{ role: "assistant", content: "Hi! I'm PORTER AI. Ask me about booking a vehicle, fares, cancellations, loyalty points, or the status of your own bookings." }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -38,7 +38,7 @@ export default function TownerAi() {
 
   return (
     <div className="mx-auto flex h-[calc(100vh-6rem)] max-w-xl flex-col">
-      <h1 className="font-display mb-3 text-2xl font-extrabold">TOWNER AI</h1>
+      <h1 className="font-display mb-3 text-2xl font-extrabold">PORTER AI</h1>
       <div className="flex-1 space-y-3 overflow-y-auto pr-1">
         {messages.map((m, i) => (
           <div key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.role === "user" ? "ml-auto bg-brand-500 text-white" : "card"}`}>{m.content}</div>
@@ -47,7 +47,7 @@ export default function TownerAi() {
       </div>
       {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
       <div className="mt-3 flex gap-2">
-        <input className="input" placeholder="Ask TOWNER AI…" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} />
+        <input className="input" placeholder="Ask PORTER AI…" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} />
         <button className="btn-primary !px-5" onClick={send} disabled={busy}>Send</button>
       </div>
       <p className="muted mt-2 text-xs">Answers about your bookings come only from your actual database records — the assistant never invents a status, driver or fare.</p>
